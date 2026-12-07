@@ -776,6 +776,10 @@ PrefabInstance:
       propertyPath: m_enableVertexGradient
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7493334130987600529, guid: f60c0ff665674b243a84de524a10420a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7917646898716621583, guid: f60c0ff665674b243a84de524a10420a, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1323,8 +1327,9 @@ MonoBehaviour:
   notificationText: {fileID: 2060604029}
   alertSound: {fileID: 269643601}
   interactKey: 101
-  minAlertInterval: 5
-  maxAlertInterval: 15
+  promptTextCanvas: {fileID: 298031732}
+  minAlertInterval: 120
+  maxAlertInterval: 300
   responseTime: 10
   maxAlerts: 5
   stressPenalty: 30
@@ -1459,7 +1464,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.00000023841858, y: 2.25}
+  m_Offset: {x: 0.012811899, y: 2.2115624}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.49999994, y: -0.023255814}
@@ -1469,7 +1474,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 3, y: 4.3}
+  m_Size: {x: 3.0768747, y: 4.3768725}
   m_EdgeRadius: 0
 --- !u!212 &269643603
 SpriteRenderer:
@@ -1540,7 +1545,7 @@ Transform:
   m_GameObject: {fileID: 269643599}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.36, y: -0.92, z: 0}
+  m_LocalPosition: {x: -10.31, y: -1, z: 0}
   m_LocalScale: {x: 0.3907561, y: 0.3907561, z: 0.3907561}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3269,6 +3274,7 @@ GameObject:
   m_Component:
   - component: {fileID: 456401706}
   - component: {fileID: 456401705}
+  - component: {fileID: 456401707}
   m_Layer: 0
   m_Name: PrinterAlert
   m_TagString: Untagged
@@ -3351,6 +3357,28 @@ Transform:
   m_Children: []
   m_Father: {fileID: 269643604}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &456401707
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 456401704}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 203821234874092315, guid: 42d053764314aa042ae7c5c4ca381c00, type: 3}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &470969251
 GameObject:
   m_ObjectHideFlags: 0

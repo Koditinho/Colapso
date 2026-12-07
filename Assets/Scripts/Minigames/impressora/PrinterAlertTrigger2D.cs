@@ -23,9 +23,12 @@ public class PrinterAlertTrigger2D : MonoBehaviour
     [Header("Interação")]
     public KeyCode interactKey = KeyCode.E;
 
+    [Header("Aviso de Interação")]
+    public TextMeshProUGUI promptTextCanvas;
+
     [Header("Tempo")]
-    public float minAlertInterval = 5f;
-    public float maxAlertInterval = 15f;
+    public float minAlertInterval = 120f;
+    public float maxAlertInterval = 300f;
     public float responseTime = 10f;
 
     [Header("Configurações")]
@@ -50,6 +53,8 @@ public class PrinterAlertTrigger2D : MonoBehaviour
         if (notificationPanel != null)
             notificationPanel.SetActive(false);
 
+        SetPromptActive(false);
+
         if (alertSound != null)
             alertSound.Stop();
 
@@ -58,7 +63,14 @@ public class PrinterAlertTrigger2D : MonoBehaviour
 
     void Update()
     {
-        if (gameFinished || !alertActive)
+        if (gameFinished)
+            return;
+
+        // Mostra a tecla somente durante o alerta
+        // e quando o jogador estiver próximo.
+        SetPromptActive(alertActive && playerInRange);
+
+        if (!alertActive)
             return;
 
         if (timer > 0)
@@ -131,6 +143,7 @@ public class PrinterAlertTrigger2D : MonoBehaviour
 
         Debug.Log("Alerta da impressora: " +
             alertsCount + "/" + maxAlerts);
+        Debug.Log("ALERTA DA IMPRESSORA INICIADO!");
     }
 
     void ApplyPenalty()
@@ -165,6 +178,8 @@ public class PrinterAlertTrigger2D : MonoBehaviour
         if (alertSound != null)
             alertSound.Stop();
 
+        SetPromptActive(false);
+
         Debug.Log("Alerta resolvido! " +
             alertsCount + "/" + maxAlerts);
     }
@@ -193,7 +208,15 @@ public class PrinterAlertTrigger2D : MonoBehaviour
         if (alertSound != null)
             alertSound.Stop();
 
+        SetPromptActive(false);
+
         Debug.Log("MINIGAME DA IMPRESSORA CONCLUÍDO!");
+    }
+
+    void SetPromptActive(bool active)
+    {
+        if (promptTextCanvas != null)
+            promptTextCanvas.gameObject.SetActive(active);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -201,6 +224,8 @@ public class PrinterAlertTrigger2D : MonoBehaviour
         if (collision.CompareTag("Player"))
         {
             playerInRange = true;
+
+            Debug.Log("PLAYER ENTROU NO ALCANCE DA IMPRESSORA!");
 
             if (playerScript == null)
                 playerScript = collision.GetComponent<PlayerMovement>();
@@ -212,6 +237,7 @@ public class PrinterAlertTrigger2D : MonoBehaviour
         if (collision.CompareTag("Player"))
         {
             playerInRange = false;
+            SetPromptActive(false);
         }
     }
 }
