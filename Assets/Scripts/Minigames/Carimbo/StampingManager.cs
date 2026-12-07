@@ -162,7 +162,7 @@ public class StampingManager : MonoBehaviour
             stampVisual.SetActive(false);
 
         sheetCounterText.text =
-            "Folha " + currentSheet + " / " + totalSheets;
+            currentSheet + " / " + totalSheets;
 
         ChangePhrase();
 
