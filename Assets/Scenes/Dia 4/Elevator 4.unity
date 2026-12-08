@@ -360,7 +360,7 @@ PrefabInstance:
     - target: {fileID: 1557902145598905655, guid: a81c4361cedeb0049b79586918e081c3, type: 3}
       propertyPath: dialogueData
       value: 
-      objectReference: {fileID: 11400000, guid: af0461249d59f1f479a0d8c68e8999d1, type: 2}
+      objectReference: {fileID: 11400000, guid: 160e4603bc4e91a4ba1f0252d0dcf77a, type: 2}
     - target: {fileID: 1909940744525132250, guid: a81c4361cedeb0049b79586918e081c3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.6267
