@@ -9,6 +9,7 @@ public class PrinterAlertTrigger2D : MonoBehaviour
     [Header("Referências")]
     public EnergyManager energyManager;
     public PlayerMovement playerScript;
+    public MinigameManager minigameManager;
 
     [Header("Aviso de Interação")]
     public TextMeshProUGUI promptTextCanvas;
@@ -41,6 +42,7 @@ public class PrinterAlertTrigger2D : MonoBehaviour
     private bool alertActive = false;
     private bool penaltyApplied = false;
     private bool gameFinished = false;
+    private bool timerStarted = false;
 
     private float timer;
 
@@ -59,22 +61,32 @@ public class PrinterAlertTrigger2D : MonoBehaviour
         if (alertSound != null)
             alertSound.Stop();
 
+        // O temporizador NÃO começa aqui.
+    }
+
+    // Chamado pelo MinigameManager depois da conversa com Djabu
+    public void StartTimer()
+    {
+        if (timerStarted || gameFinished)
+            return;
+
+        timerStarted = true;
+
         StartCoroutine(AlertRoutine());
+
+        Debug.Log("TEMPORIZADOR DA IMPRESSORA INICIADO!");
     }
 
     void Update()
     {
-        if (gameFinished)
+        if (gameFinished || !timerStarted)
             return;
 
-        // Mostra o E somente se houver alerta
-        // e o jogador estiver dentro do alcance.
         SetPromptActive(alertActive && playerInRange);
 
         if (!alertActive)
             return;
 
-        // Contagem regressiva
         if (timer > 0)
         {
             timer -= Time.deltaTime;
@@ -93,7 +105,6 @@ public class PrinterAlertTrigger2D : MonoBehaviour
             }
         }
 
-        // Interação com a impressora
         if (playerInRange && Input.GetKeyDown(interactKey))
         {
             ResolveAlert();
@@ -146,8 +157,6 @@ public class PrinterAlertTrigger2D : MonoBehaviour
 
         Debug.Log("Alerta da impressora: " +
             alertsCount + "/" + maxAlerts);
-
-        Debug.Log("ALERTA DA IMPRESSORA INICIADO!");
     }
 
     void ApplyPenalty()
@@ -200,6 +209,9 @@ public class PrinterAlertTrigger2D : MonoBehaviour
 
     void FinishMiniGame()
     {
+        if (gameFinished)
+            return;
+
         gameFinished = true;
         alertActive = false;
 
@@ -215,9 +227,17 @@ public class PrinterAlertTrigger2D : MonoBehaviour
         SetPromptActive(false);
 
         Debug.Log("MINIGAME DA IMPRESSORA CONCLUÍDO!");
+
+        // Avisa o MinigameManager que a tarefa terminou
+        if (minigameManager == null)
+            minigameManager = FindAnyObjectByType<MinigameManager>();
+
+        if (minigameManager != null)
+            minigameManager.CompleteIndependentTask();
+        else
+            Debug.LogError("MinigameManager não encontrado!");
     }
 
-    // Controla os dois tipos de aviso
     void SetPromptActive(bool active)
     {
         if (promptTextCanvas != null)
@@ -233,8 +253,6 @@ public class PrinterAlertTrigger2D : MonoBehaviour
         {
             playerInRange = true;
 
-            Debug.Log("PLAYER ENTROU NO ALCANCE DA IMPRESSORA!");
-
             if (playerScript == null)
                 playerScript = collision.GetComponent<PlayerMovement>();
         }
@@ -245,7 +263,6 @@ public class PrinterAlertTrigger2D : MonoBehaviour
         if (collision.CompareTag("Player"))
         {
             playerInRange = false;
-
             SetPromptActive(false);
         }
     }

@@ -1,5 +1,6 @@
 
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class MinigameManager : MonoBehaviour
 {
@@ -7,10 +8,17 @@ public class MinigameManager : MonoBehaviour
     public GameObject[] minigames;
 
     [Header("Minigame independente")]
-    public GameObject independentMinigame;
+    public MonoBehaviour independentTimer;
+
+    [Header("Cena de conclusão")]
+    public string sceneToLoad;
 
     private int currentMinigameIndex = 0;
+
     private bool sequenceStarted = false;
+    private bool sequenceCompleted = false;
+    private bool independentTaskCompleted = false;
+    private bool transitionStarted = false;
 
     private void Awake()
     {
@@ -21,9 +29,9 @@ public class MinigameManager : MonoBehaviour
                 minigame.SetActive(false);
         }
 
-        // Desativa o minigame independente
-        if (independentMinigame != null)
-            independentMinigame.SetActive(false);
+        // Se não houver minigame independente,
+        // não precisamos esperar por ele.
+        independentTaskCompleted = independentTimer == null;
     }
 
     public void StartMinigames()
@@ -34,34 +42,47 @@ public class MinigameManager : MonoBehaviour
         sequenceStarted = true;
         currentMinigameIndex = 0;
 
-        // Inicia o minigame independente
-        if (independentMinigame != null)
-            independentMinigame.SetActive(true);
+        // Inicia o temporizador independente
+        if (independentTimer != null)
+        {
+            independentTimer.SendMessage(
+                "StartTimer",
+                SendMessageOptions.DontRequireReceiver
+            );
+        }
 
-        // Inicia a sequência normal
         ActivateCurrentMinigame();
     }
 
     private void ActivateCurrentMinigame()
     {
+        // Pula objetos que não foram atribuídos
+        while (currentMinigameIndex < minigames.Length &&
+               minigames[currentMinigameIndex] == null)
+        {
+            currentMinigameIndex++;
+        }
+
+        // Todos os minigames da sequência terminaram
         if (currentMinigameIndex >= minigames.Length)
         {
-            Debug.Log("TODOS OS MINIGAMES DA SEQUÊNCIA FORAM CONCLUÍDOS!");
+            sequenceCompleted = true;
+            Debug.Log("Todos os minigames da sequência foram concluídos!");
+
+            CheckAllTasksCompleted();
             return;
         }
 
         GameObject current = minigames[currentMinigameIndex];
 
-        if (current != null)
-        {
-            current.SetActive(true);
-            Debug.Log("Minigame iniciado: " + current.name);
-        }
+        current.SetActive(true);
+
+        Debug.Log("Minigame iniciado: " + current.name);
     }
 
     public void CompleteCurrentMinigame()
     {
-        if (!sequenceStarted)
+        if (!sequenceStarted || sequenceCompleted)
             return;
 
         if (currentMinigameIndex >= minigames.Length)
@@ -75,5 +96,33 @@ public class MinigameManager : MonoBehaviour
         currentMinigameIndex++;
 
         ActivateCurrentMinigame();
+    }
+
+    // Chamado quando o minigame independente terminar
+    public void CompleteIndependentTask()
+    {
+        if (independentTaskCompleted)
+            return;
+
+        independentTaskCompleted = true;
+
+        Debug.Log("Minigame independente concluído!");
+
+        CheckAllTasksCompleted();
+    }
+
+    private void CheckAllTasksCompleted()
+    {
+        if (transitionStarted)
+            return;
+
+        if (sequenceCompleted && independentTaskCompleted)
+        {
+            transitionStarted = true;
+
+            Debug.Log("TODAS AS TAREFAS FORAM CONCLUÍDAS!");
+
+            SceneManager.LoadScene(sceneToLoad);
+        }
     }
 }

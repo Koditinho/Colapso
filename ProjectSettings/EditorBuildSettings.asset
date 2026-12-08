@@ -6,19 +6,79 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Casa 1.unity
+    path: Assets/Scenes/Dia 1/Casa 1.unity
     guid: 06440de3676d9cf4ab0efd98d9b10b42
   - enabled: 1
-    path: Assets/Scenes/OnibusIndo 1.unity
+    path: Assets/Scenes/Dia 1/OnibusIndo 1.unity
     guid: 54013a04909d1e740abdd13be14a4050
   - enabled: 1
     path: Assets/Scenes/Tela Inicial.unity
     guid: d9e970c0fa953454f8161bee2077a98b
   - enabled: 1
-    path: Assets/Scenes/Escritorio 1.unity
+    path: Assets/Scenes/Dia 6/Escritorio 6.unity
     guid: c176d18726bd26844b7fb167768b50f2
   - enabled: 1
-    path: Assets/Scenes/Elevator 1.unity
+    path: Assets/Scenes/Dia 1/Elevator 1.unity
     guid: 85978d127a54bc641b4593307b9b8b9b
+  - enabled: 1
+    path: Assets/Scenes/Dia 1/Escritorio 1.unity
+    guid: 02f6b4bf929b6c348bf2fd3ab68f24b4
+  - enabled: 1
+    path: Assets/Scenes/Dia 2/Casa 2.unity
+    guid: ee332e913f42392468374b6281f4ae20
+  - enabled: 1
+    path: Assets/Scenes/Dia 2/Elevator 2.unity
+    guid: 7f06db2f0c1713b41a2da712fd48831d
+  - enabled: 1
+    path: Assets/Scenes/Dia 2/Escritorio 2.unity
+    guid: 472afd84dc510c240ae1b3ae85bea67b
+  - enabled: 1
+    path: Assets/Scenes/Dia 2/OnibusIndo 2.unity
+    guid: 7e56bc1fb80d60946b44e6d3ded8b79b
+  - enabled: 1
+    path: Assets/Scenes/Dia 3/Casa 3.unity
+    guid: aadf2e301435ab349b31ae632e190bbd
+  - enabled: 1
+    path: Assets/Scenes/Dia 3/Elevator 3.unity
+    guid: 29743a2ecc54c054ab6aed45cf0a9b65
+  - enabled: 1
+    path: Assets/Scenes/Dia 3/Escritorio 3.unity
+    guid: 350749437cdb17f4c8740b554b40cd45
+  - enabled: 1
+    path: Assets/Scenes/Dia 3/OnibusIndo 3.unity
+    guid: a74951a8d5de450498aa0e0a8fbdc572
+  - enabled: 1
+    path: Assets/Scenes/Dia 4/Casa 4.unity
+    guid: b9d84dd49ccbfc140bd68b98d6654114
+  - enabled: 1
+    path: Assets/Scenes/Dia 4/Escritorio 4.unity
+    guid: 78f6006c1162f134385224da29a4970e
+  - enabled: 1
+    path: Assets/Scenes/Dia 4/Elevator 4.unity
+    guid: d797b8e87de1843469f69d67b9b2098c
+  - enabled: 1
+    path: Assets/Scenes/Dia 4/OnibusIndo 4.unity
+    guid: 3497803e725f1f54db07fe1577f0c714
+  - enabled: 1
+    path: Assets/Scenes/Dia 5/Casa 5.unity
+    guid: 48ebe26959c40f4489d04800e4156597
+  - enabled: 1
+    path: Assets/Scenes/Dia 5/OnibusIndo 5.unity
+    guid: b503b94700b048941bf1b275ce551b83
+  - enabled: 1
+    path: Assets/Scenes/Dia 5/Escritorio 5.unity
+    guid: 6451b3a287c4e494b83bc61c51a74d94
+  - enabled: 1
+    path: Assets/Scenes/Dia 5/Elevator 5.unity
+    guid: b078a693bf09eef449a0fe40d52d1dcb
+  - enabled: 1
+    path: Assets/Scenes/Dia 6/OnibusIndo 6.unity
+    guid: 1b66e5a702821134db8208eb62973560
+  - enabled: 1
+    path: Assets/Scenes/Dia 6/Elevator 6.unity
+    guid: 55a2e63ea78a17241ac8e1f3c51ca008
+  - enabled: 1
+    path: Assets/Scenes/Dia 6/Casa 6.unity
+    guid: 7e4f7f6bba6221445b6f5f33fe1c3273
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ba173a0947ed8e4ebd111675940524a, type: 3}
+  m_Name: Elevador 4
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  talkScript:
+  - name: Tristonho
+    profile: {fileID: -7757445154028467576, guid: fde4fab71a21bad4ba5b13a8003b527b, type: 3}
+    text: Oi pessoal. Bom dia
+  - name: "Pen\xE9lope"
+    profile: {fileID: -7906640630075394582, guid: 9020c1d5824e2ca40a8b7b69d340cfc4, type: 3}
+    text: "Nossa Tris, voc\xEA t\xE1 acabada"
+  - name: Tristonho
+    profile: {fileID: -7757445154028467576, guid: fde4fab71a21bad4ba5b13a8003b527b, type: 3}
+    text: Nem fala
+  - name: "Pen\xE9lope"
+    profile: {fileID: -5556104406447858984, guid: 4e00eb829537474488966bdbb4b61aec, type: 3}
+    text: "Ta usando o truque do caf\xE9 que eu falei?"
+  - name: Tristonho
+    profile: {fileID: -7757445154028467576, guid: fde4fab71a21bad4ba5b13a8003b527b, type: 3}
+    text: Acho que sim
+  - name: Antonio
+    profile: {fileID: -4533725995553161979, guid: 61ed8be260d93294abb47239ca9b5721, type: 3}
+    text: "O que voc\xEA precisa mesmo \xE9 descansar"
+  - name: "Pen\xE9lope"
+    profile: {fileID: -7906640630075394582, guid: 9020c1d5824e2ca40a8b7b69d340cfc4, type: 3}
+    text: "Isso \xE9"
+  - name: Tristonho
+    profile: {fileID: -7757445154028467576, guid: fde4fab71a21bad4ba5b13a8003b527b, type: 3}
+    text: Se eu tivesse tempo pra isso
+  - name: Tristonho
+    profile: {fileID: -7757445154028467576, guid: fde4fab71a21bad4ba5b13a8003b527b, type: 3}
+    text: O chefe faz eu fazer uma pancada de coisa
+  - name: Tristonho
+    profile: {fileID: -7757445154028467576, guid: fde4fab71a21bad4ba5b13a8003b527b, type: 3}
+    text: "Eu chego em casa e j\xE1 vou direto dormir"
+  - name: Antonio
+    profile: {fileID: -4533725995553161979, guid: 61ed8be260d93294abb47239ca9b5721, type: 3}
+    text: "Fofo, talvez sair desse trabalho n\xE3o seja uma ideia muito ruim..."
+  - name: Tristonho
+    profile: {fileID: -7757445154028467576, guid: fde4fab71a21bad4ba5b13a8003b527b, type: 3}
+    text: ...
+  - name: Tristonho
+    profile: {fileID: -7757445154028467576, guid: fde4fab71a21bad4ba5b13a8003b527b, type: 3}
+    text: 'Chegou meu andar...
+
+'
+  - name: Tristonho
+    profile: {fileID: -7757445154028467576, guid: fde4fab71a21bad4ba5b13a8003b527b, type: 3}
+    text: Tchau, pessoal
+  - name: "Pen\xE9lope"
+    profile: {fileID: -7757445154028467576, guid: fde4fab71a21bad4ba5b13a8003b527b, type: 3}
+    text: Tchau, Tris
+  - name: Antonio
+    profile: {fileID: -7757445154028467576, guid: fde4fab71a21bad4ba5b13a8003b527b, type: 3}
+    text: "At\xE9, Tris"

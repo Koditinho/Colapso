@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ba173a0947ed8e4ebd111675940524a, type: 3}
+  m_Name: QuintoDia 1
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  talkScript:
+  - name: Djabu
+    profile: {fileID: -7654703867802767920, guid: eba46d712a36ea04283bd00c80761347, type: 3}
+    text: VAM--
+  - name: Tristonho
+    profile: {fileID: -7654703867802767920, guid: eba46d712a36ea04283bd00c80761347, type: 3}
+    text: Fica quieto e me deixa trabalhar.
+  - name: Djabu
+    profile: {fileID: -7654703867802767920, guid: eba46d712a36ea04283bd00c80761347, type: 3}
+    text: "Qu\xEA?"
+  - name: Tristonho
+    profile: {fileID: -7654703867802767920, guid: eba46d712a36ea04283bd00c80761347, type: 3}
+    text: "Depois de hoje eu n\xE3o venho mais."
+  - name: Djabu
+    profile: {fileID: -7757445154028467576, guid: fde4fab71a21bad4ba5b13a8003b527b, type: 3}
+    text: Como assim?
+  - name: Tristonho
+    profile: {fileID: -7757445154028467576, guid: fde4fab71a21bad4ba5b13a8003b527b, type: 3}
+    text: "Bom dia pra voc\xEA.\n"
