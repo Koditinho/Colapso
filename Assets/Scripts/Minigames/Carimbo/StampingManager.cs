@@ -6,6 +6,7 @@ using UnityEngine.EventSystems;
 using System;
 using System.Collections;
 
+
 public class StampingManager : MonoBehaviour
 {
     [Header("Interface")]
@@ -46,6 +47,7 @@ public class StampingManager : MonoBehaviour
     private bool isProcessing;
 
     private Action onCompleted;
+
 
     void Start()
     {
@@ -224,6 +226,9 @@ public class StampingManager : MonoBehaviour
         onCompleted = null;
 
         callback?.Invoke();
+
+        FindAnyObjectByType<MinigameManager>()
+        .CompleteCurrentMinigame();
 
         Debug.Log("Minigame de carimbo concluído!");
     }

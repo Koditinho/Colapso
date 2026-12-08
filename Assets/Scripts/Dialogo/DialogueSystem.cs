@@ -1,24 +1,30 @@
+
+using System;
 using System.Collections;
 using UnityEngine;
 
-public enum STATE {
+public enum STATE
+{
     DISABLED,
     WAITING,
     TYPING
 }
 
-public class DialogueSystem : MonoBehaviour 
+public class DialogueSystem : MonoBehaviour
 {
     public DialogueData dialogueData;
-    
+
     public int currentText = 0;
     public bool finished = false;
+
+    public event Action DialogueFinished;
+
     private bool isEnding = false;
     private TypeTextAnimation typeText;
     private DialogueUI dialogueUI;
     private STATE state;
 
-    private void Awake() 
+    private void Awake()
     {
         typeText = FindAnyObjectByType<TypeTextAnimation>();
         dialogueUI = FindAnyObjectByType<DialogueUI>();
@@ -29,7 +35,7 @@ public class DialogueSystem : MonoBehaviour
         }
     }
 
-    private void Start() 
+    private void Start()
     {
         state = STATE.DISABLED;
     }
@@ -39,22 +45,23 @@ public class DialogueSystem : MonoBehaviour
         return state == STATE.DISABLED && !isEnding;
     }
 
-    private void Update() 
+    private void Update()
     {
         if (state == STATE.DISABLED) return;
 
-        switch (state) 
+        switch (state)
         {
             case STATE.WAITING:
                 Waiting();
                 break;
+
             case STATE.TYPING:
                 Typing();
                 break;
         }
     }
 
-    public void Next() 
+    public void Next()
     {
         if (isEnding) return;
 
@@ -64,31 +71,41 @@ public class DialogueSystem : MonoBehaviour
             return;
         }
 
-        if (dialogueData == null || dialogueData.talkScript == null || dialogueData.talkScript.Count == 0)
+        if (dialogueData == null ||
+            dialogueData.talkScript == null ||
+            dialogueData.talkScript.Count == 0)
         {
             return;
         }
 
-        if (currentText == 0) 
+        if (currentText == 0)
         {
-            if (dialogueUI != null) dialogueUI.Enable();
+            if (dialogueUI != null)
+                dialogueUI.Enable();
         }
 
-        if (dialogueUI != null) 
+        if (dialogueUI != null)
         {
-            dialogueUI.SetName(dialogueData.talkScript[currentText].name);
-            dialogueUI.SetPortrait(dialogueData.talkScript[currentText].profile);
+            dialogueUI.SetName(
+                dialogueData.talkScript[currentText].name
+            );
+
+            dialogueUI.SetPortrait(
+                dialogueData.talkScript[currentText].profile
+            );
         }
-        
+
         if (typeText != null)
         {
-            typeText.fullText = dialogueData.talkScript[currentText].text;
+            typeText.fullText =
+                dialogueData.talkScript[currentText].text;
+
             typeText.StartTyping();
         }
 
         currentText++;
 
-        if (currentText >= dialogueData.talkScript.Count) 
+        if (currentText >= dialogueData.talkScript.Count)
         {
             finished = true;
         }
@@ -96,31 +113,35 @@ public class DialogueSystem : MonoBehaviour
         state = STATE.TYPING;
     }
 
-    private void OnTypeFinished() 
+    private void OnTypeFinished()
     {
         state = STATE.WAITING;
     }
 
-    private void Waiting() 
+    private void Waiting()
     {
-        if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.E)) 
+        if (Input.GetKeyDown(KeyCode.Return) ||
+            Input.GetKeyDown(KeyCode.E))
         {
-            if (!finished) 
+            if (!finished)
             {
                 Next();
             }
-            else  
+            else
             {
                 StartCoroutine(EndDialogueRoutine());
             }
         }
     }
 
-    private void Typing() 
+    private void Typing()
     {
-        if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.E)) 
+        if (Input.GetKeyDown(KeyCode.Return) ||
+            Input.GetKeyDown(KeyCode.E))
         {
-            if (typeText != null) typeText.Skip();
+            if (typeText != null)
+                typeText.Skip();
+
             state = STATE.WAITING;
         }
     }
@@ -128,12 +149,27 @@ public class DialogueSystem : MonoBehaviour
     private IEnumerator EndDialogueRoutine()
     {
         isEnding = true;
-        if (dialogueUI != null) dialogueUI.Disable();
+
+        if (dialogueUI != null)
+            dialogueUI.Disable();
+
         state = STATE.DISABLED;
         currentText = 0;
         finished = false;
 
         yield return new WaitForSeconds(0.2f);
+
         isEnding = false;
+
+        // Avisa que todos os diálogos terminaram
+        DialogueFinished?.Invoke();
+    }
+
+    private void OnDestroy()
+    {
+        if (typeText != null)
+        {
+            typeText.TypeFinished -= OnTypeFinished;
+        }
     }
 }

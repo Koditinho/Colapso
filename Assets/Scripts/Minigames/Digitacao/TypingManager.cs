@@ -155,12 +155,31 @@ public class TypingManager : MonoBehaviour
         UpdateColoredUI();
     }
 
-    private void CompleteMiniGame()
+    
+private void CompleteMiniGame()
+{
+    isGameActive = false;
+
+    if (miniGameCanvas != null)
+        miniGameCanvas.SetActive(false);
+
+    // Primeiro libera o jogador através do Trigger
+    OnMiniGameCompleted?.Invoke();
+
+    // Depois ativa o próximo minigame
+    MinigameManager manager =
+        FindAnyObjectByType<MinigameManager>();
+
+    if (manager != null)
     {
-        isGameActive = false;
-        if (miniGameCanvas != null) miniGameCanvas.SetActive(false);
-        OnMiniGameCompleted?.Invoke();
+        manager.CompleteCurrentMinigame();
     }
+    else
+    {
+        Debug.LogError("MinigameManager não encontrado!");
+    }
+}
+
 
     public void FailMiniGame()
     {

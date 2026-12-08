@@ -10,6 +10,10 @@ public class PrinterAlertTrigger2D : MonoBehaviour
     public EnergyManager energyManager;
     public PlayerMovement playerScript;
 
+    [Header("Aviso de Interação")]
+    public TextMeshProUGUI promptTextCanvas;
+    public TextMeshPro promptTextWorld;
+
     [Header("Alerta Visual")]
     public GameObject printerAlert;
 
@@ -22,9 +26,6 @@ public class PrinterAlertTrigger2D : MonoBehaviour
 
     [Header("Interação")]
     public KeyCode interactKey = KeyCode.E;
-
-    [Header("Aviso de Interação")]
-    public TextMeshProUGUI promptTextCanvas;
 
     [Header("Tempo")]
     public float minAlertInterval = 120f;
@@ -66,13 +67,14 @@ public class PrinterAlertTrigger2D : MonoBehaviour
         if (gameFinished)
             return;
 
-        // Mostra a tecla somente durante o alerta
-        // e quando o jogador estiver próximo.
+        // Mostra o E somente se houver alerta
+        // e o jogador estiver dentro do alcance.
         SetPromptActive(alertActive && playerInRange);
 
         if (!alertActive)
             return;
 
+        // Contagem regressiva
         if (timer > 0)
         {
             timer -= Time.deltaTime;
@@ -91,6 +93,7 @@ public class PrinterAlertTrigger2D : MonoBehaviour
             }
         }
 
+        // Interação com a impressora
         if (playerInRange && Input.GetKeyDown(interactKey))
         {
             ResolveAlert();
@@ -143,6 +146,7 @@ public class PrinterAlertTrigger2D : MonoBehaviour
 
         Debug.Log("Alerta da impressora: " +
             alertsCount + "/" + maxAlerts);
+
         Debug.Log("ALERTA DA IMPRESSORA INICIADO!");
     }
 
@@ -213,10 +217,14 @@ public class PrinterAlertTrigger2D : MonoBehaviour
         Debug.Log("MINIGAME DA IMPRESSORA CONCLUÍDO!");
     }
 
+    // Controla os dois tipos de aviso
     void SetPromptActive(bool active)
     {
         if (promptTextCanvas != null)
             promptTextCanvas.gameObject.SetActive(active);
+
+        if (promptTextWorld != null)
+            promptTextWorld.gameObject.SetActive(active);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -237,6 +245,7 @@ public class PrinterAlertTrigger2D : MonoBehaviour
         if (collision.CompareTag("Player"))
         {
             playerInRange = false;
+
             SetPromptActive(false);
         }
     }

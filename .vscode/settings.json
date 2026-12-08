@@ -67,7 +67,7 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "Escrit-rioDeprimente.slnx",
+    "dotnet.defaultSolution": "Colapso.slnx",
     "dotnet.enableWorkspaceBasedDevelopment": false,
     "editor.autoIndent": "full",
     "editor.bracketPairColorization.enabled": false,
