@@ -12217,6 +12217,14 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8164989406449667873, guid: 587af92e65c2f074bb7a62fafadb4eb9, type: 3}
+      propertyPath: Loop
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8164989406449667873, guid: 587af92e65c2f074bb7a62fafadb4eb9, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: 98aa0621fbaf88846b04c905b5cc628b, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -15013,7 +15021,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6749527605972584187, guid: 46731f9a39285d444abc7d2ed0e4557e, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7876516341517691795, guid: 46731f9a39285d444abc7d2ed0e4557e, type: 3}
       propertyPath: m_text
@@ -15040,20 +15048,48 @@ PrefabInstance:
       value: 7.83
       objectReference: {fileID: 0}
     - target: {fileID: 9138857070353742339, guid: 46731f9a39285d444abc7d2ed0e4557e, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138857070353742339, guid: 46731f9a39285d444abc7d2ed0e4557e, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138857070353742339, guid: 46731f9a39285d444abc7d2ed0e4557e, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138857070353742339, guid: 46731f9a39285d444abc7d2ed0e4557e, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138857070353742339, guid: 46731f9a39285d444abc7d2ed0e4557e, type: 3}
       propertyPath: m_SizeDelta.x
-      value: -1004.356
+      value: -1089.241
       objectReference: {fileID: 0}
     - target: {fileID: 9138857070353742339, guid: 46731f9a39285d444abc7d2ed0e4557e, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 93.279
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138857070353742339, guid: 46731f9a39285d444abc7d2ed0e4557e, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2.5971072
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138857070353742339, guid: 46731f9a39285d444abc7d2ed0e4557e, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.1051519
+      objectReference: {fileID: 0}
+    - target: {fileID: 9138857070353742339, guid: 46731f9a39285d444abc7d2ed0e4557e, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.1051519
       objectReference: {fileID: 0}
     - target: {fileID: 9138857070353742339, guid: 46731f9a39285d444abc7d2ed0e4557e, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 6.3410034
+      value: 4.6500244
       objectReference: {fileID: 0}
     - target: {fileID: 9138857070353742339, guid: 46731f9a39285d444abc7d2ed0e4557e, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -3.9079895
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -15081,6 +15117,27 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PaperClickHandler
   stampingManager: {fileID: 1443993417}
+--- !u!1 &3695105409916494487 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3397591117326884738, guid: 46731f9a39285d444abc7d2ed0e4557e, type: 3}
+  m_PrefabInstance: {fileID: 3695105409916494484}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3695105409916494488 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6594268235227047298, guid: 46731f9a39285d444abc7d2ed0e4557e, type: 3}
+  m_PrefabInstance: {fileID: 3695105409916494484}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!224 &3695105409916494489 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 4145954649780993538, guid: 46731f9a39285d444abc7d2ed0e4557e, type: 3}
+  m_PrefabInstance: {fileID: 3695105409916494484}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5226731408469684202
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15096,7 +15153,7 @@ PrefabInstance:
     - target: {fileID: 411725965261773854, guid: b4d08b6c82c93a44390f270070ec051a, type: 3}
       propertyPath: stampMark
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 3695105409916494487}
     - target: {fileID: 411725965261773854, guid: b4d08b6c82c93a44390f270070ec051a, type: 3}
       propertyPath: paperButton
       value: 
@@ -15108,7 +15165,7 @@ PrefabInstance:
     - target: {fileID: 411725965261773854, guid: b4d08b6c82c93a44390f270070ec051a, type: 3}
       propertyPath: stampMarkRect
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 3695105409916494489}
     - target: {fileID: 411725965261773854, guid: b4d08b6c82c93a44390f270070ec051a, type: 3}
       propertyPath: stampingPanel
       value: 
@@ -15116,7 +15173,7 @@ PrefabInstance:
     - target: {fileID: 411725965261773854, guid: b4d08b6c82c93a44390f270070ec051a, type: 3}
       propertyPath: paperPhraseText
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 3695105409916494488}
     - target: {fileID: 411725965261773854, guid: b4d08b6c82c93a44390f270070ec051a, type: 3}
       propertyPath: sheetCounterText
       value: 
