@@ -35,7 +35,7 @@ MonoBehaviour:
     profile: {fileID: -7906640630075394582, guid: 9020c1d5824e2ca40a8b7b69d340cfc4, type: 3}
     text: Mas olha, se estiver muito cansado no fundo da sala tem uma cafeteira
   - name: "Pen\xE9lope"
-    profile: {fileID: -7757445154028467576, guid: fde4fab71a21bad4ba5b13a8003b527b, type: 3}
+    profile: {fileID: -7906640630075394582, guid: 9020c1d5824e2ca40a8b7b69d340cfc4, type: 3}
     text: "Tem o suficiente pra 2 x\xEDcaras, mas ajuda bastante a relaxar"
   - name: Tristonho
     profile: {fileID: -7757445154028467576, guid: fde4fab71a21bad4ba5b13a8003b527b, type: 3}

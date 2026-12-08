@@ -14944,7 +14944,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3994819297251277178, guid: 1d7b3b60ad9036b4bafa838d97944a64, type: 3}
       propertyPath: sceneToLoad
-      value: Creditos
+      value: Tela Inicial
       objectReference: {fileID: 0}
     - target: {fileID: 3994819297251277178, guid: 1d7b3b60ad9036b4bafa838d97944a64, type: 3}
       propertyPath: independentTimer

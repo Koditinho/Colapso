@@ -264,7 +264,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e465fde02c5b44c4082ca2c7d145cd76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueUI
+  background: {fileID: 0}
+  nameText: {fileID: 0}
+  talkText: {fileID: 0}
+  portraitImage: {fileID: 0}
   speed: 10
+  open: 0
 --- !u!1 &5450994110998542949
 GameObject:
   m_ObjectHideFlags: 0
